@@ -36,6 +36,9 @@
       "prefix": "",
       "architect": {
         "build": {
+            "allowedCommonJsDependencies": [
+              "@ctrl/tinycolor"
+            ],
           "builder": "@angular-builders/custom-webpack:browser",
           "options": {
             "customWebpackConfig": {
