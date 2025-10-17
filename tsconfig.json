@@ -1,6 +1,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+"useDefineForClassFields": false
     "baseUrl": "./",
     "paths": {
       "@trungk18/*": [
