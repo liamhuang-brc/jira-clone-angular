@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { JIssue } from '@trungk18/interface/issue';
 import { ProjectService } from '@trungk18/project/state/project/project.service';
-import { NzModalRef } from 'ng-zorro-antd/modal';
+import { NzModalRef, NZ_MODAL_DATA } from 'ng-zorro-antd/modal';
 import { Observable } from 'rxjs';
 import { DeleteIssueModel } from '@trungk18/interface/ui-model/delete-issue-model';
 
@@ -17,8 +17,13 @@ export class IssueModalComponent {
   constructor(
     private _modal: NzModalRef,
     private _router: Router,
-    private _projectService: ProjectService
-  ) {}
+    private _projectService: ProjectService,
+    @Inject(NZ_MODAL_DATA) public data: any
+  ) {
+    if (this.data?.issue$) {
+      this.issue$ = this.data.issue$;
+    }
+  }
 
   closeModal() {
     this._modal.close();
