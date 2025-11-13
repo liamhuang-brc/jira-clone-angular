@@ -3,7 +3,7 @@ import { TextFieldModule } from '@angular/cdk/text-field';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ContentLoaderModule } from '@ngneat/content-loader';
+import { NgxContentLoadingModule } from 'ngx-content-loading';
 import { AutofocusDirective } from '@trungk18/core/directives/autofocus.directive';
 import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
@@ -33,6 +33,7 @@ import { FullIssueDetailComponent } from './pages/full-issue-detail/full-issue-d
 import { SettingsComponent } from './pages/settings/settings.component';
 import { ProjectRoutingModule } from './project-routing.module';
 import { ProjectComponent } from './project.component';
+import { NgxContentLoadingModule } from 'ngx-content-loading';
 
 @NgModule({
   declarations: [
@@ -70,7 +71,7 @@ import { ProjectComponent } from './project.component';
     FormsModule,
     ReactiveFormsModule,
     JiraControlModule,
-    ContentLoaderModule,
+    NgxContentLoadingModule,
     QuillModule
   ]
 })
