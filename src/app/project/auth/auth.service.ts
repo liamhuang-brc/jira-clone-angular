@@ -14,7 +14,7 @@ export class AuthService {
     this.baseUrl = environment.apiUrl;
   }
 
-  login({ email = '', password = '' }: LoginPayload) {
+  login({ email = '', password = '' }: LoginPayload): void {
     this._store.setLoading(true);
     this._http
       .get<JUser>(`${this.baseUrl}/auth.json`)

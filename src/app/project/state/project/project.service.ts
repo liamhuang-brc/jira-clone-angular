@@ -24,7 +24,7 @@ export class ProjectService {
     this._store.setLoading(isLoading);
   }
 
-  getProject() {
+  getProject(): void {
     this._http
       .get<JProject>(`${this.baseUrl}/project.json`)
       .pipe(
@@ -71,7 +71,7 @@ export class ProjectService {
     });
   }
 
-  updateIssueComment(issueId: string, comment: JComment) {
+  updateIssueComment(issueId: string, comment: JComment): void {
     const allIssues = this._store.getValue().issues;
     const issue = allIssues.find((x) => x.id === issueId);
     if (!issue) {
