@@ -29,7 +29,7 @@ export class ProjectQuery extends Query<ProjectState> {
           .sort((a, b) => a.listPosition - b.listPosition))
     );
 
-  issueById$(issueId: string){
+  issueById$(issueId: string): Observable<JIssue | undefined> {
     return this.issues$.pipe(
       delay(500),
       map((issues) => issues.find(x => x.id === issueId))
