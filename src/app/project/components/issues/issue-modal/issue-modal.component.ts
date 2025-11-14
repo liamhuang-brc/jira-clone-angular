@@ -12,13 +12,15 @@ import { DeleteIssueModel } from '@trungk18/interface/ui-model/delete-issue-mode
   styleUrls: ['./issue-modal.component.scss']
 })
 export class IssueModalComponent {
-  @Input() issue$: Observable<JIssue>;
+  issue$: Observable<JIssue>;
 
   constructor(
     private _modal: NzModalRef,
     private _router: Router,
     private _projectService: ProjectService
-  ) {}
+  ) {
+    this.issue$ = this._modal.nzComponentParams?.issue$;
+  }
 
   closeModal() {
     this._modal.close();
